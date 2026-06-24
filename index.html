@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamilton & Associates | Premier Legal Counsel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0A1628;
+    --navy-mid:   #0F2040;
+    --navy-light: #162D52;
+    --gold:       #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-pale:  #F5EDD3;
+    --cream:      #FAF7F0;
+    --white:      #FFFFFF;
+    --text-body:  #C8D4E8;
+    --text-muted: #7A90B0;
+    --border:     rgba(201,168,76,0.25);
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body:    'Inter', system-ui, sans-serif;
+    --ff-italic:  'Cormorant Garamond', Georgia, serif;
+    --transition: 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { background: var(--navy); color: var(--text-body); font-family: var(--ff-body); line-height: 1.7; overflow-x: hidden; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── UTILITIES ── */
+  .gold { color: var(--gold); }
+  .gold-rule { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .gold-rule::before, .gold-rule::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .gold-rule span { font-family: var(--ff-body); font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+  .section-title { font-family: var(--ff-display); font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 600; color: var(--white); line-height: 1.2; margin-bottom: 18px; }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 100px 0; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-family: var(--ff-body); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: var(--transition); border-radius: 2px; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.35); }
+  .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-outline:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── NAVIGATION ── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; transition: var(--transition); }
+  nav.scrolled { background: rgba(10,22,40,0.97); backdrop-filter: blur(12px); padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--ff-display); font-size: 1.25rem; font-weight: 700; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-body); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { padding: 10px 22px; font-size: 0.78rem; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--gold); transition: var(--transition); display: block; }
+  .mobile-menu { display: none; position: fixed; inset: 0; background: var(--navy); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: var(--ff-display); font-size: 1.6rem; color: var(--white); text-decoration: none; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-close { position: absolute; top: 24px; right: 24px; background: none; border: none; color: var(--gold); font-size: 2rem; cursor: pointer; }
+
+  /* ── HERO ── */
+  #hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #04091A 0%, #0A1628 50%, #0D1E3A 100%); }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-scales { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); width: 700px; opacity: 0.04; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-eyebrow span { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
+  .hero-title { font-family: var(--ff-display); font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 12px; }
+  .hero-title em { display: block; font-style: italic; font-weight: 400; color: var(--gold-light); font-size: 0.75em; }
+  .hero-sub { font-family: var(--ff-italic); font-size: 1.15rem; font-weight: 300; font-style: italic; color: var(--text-body); margin-bottom: 32px; max-width: 520px; line-height: 1.7; }
+  .hero-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+  .hero-stats { display: flex; gap: 48px; flex-wrap: wrap; }
+  .hero-stat { border-left: 2px solid var(--gold); padding-left: 18px; }
+  .hero-stat strong { display: block; font-family: var(--ff-display); font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; }
+  .hero-stat span { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--text-muted); }
+  .hero-scroll { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; z-index: 2; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.1)} }
+
+  /* ── TRUST BAR ── */
+  .trust-bar { background: var(--navy-mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; }
+  .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 12px; }
+  .trust-icon { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.85rem; flex-shrink: 0; }
+  .trust-text strong { display: block; font-size: 0.85rem; font-weight: 600; color: var(--white); }
+  .trust-text span { font-size: 0.75rem; color: var(--text-muted); }
+  .trust-sep { width: 1px; height: 36px; background: var(--border); }
+
+  /* ── PRACTICE AREAS ── */
+  #practice { background: var(--navy); }
+  .practice-header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 60px; }
+  .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .practice-card { background: var(--navy-mid); padding: 40px 32px; position: relative; overflow: hidden; cursor: default; transition: var(--transition); }
+  .practice-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); transform: scaleX(0); transform-origin: left; transition: var(--transition); }
+  .practice-card:hover { background: var(--navy-light); transform: translateY(-4px); }
+  .practice-card:hover::before { transform: scaleX(1); }
+  .practice-num { font-family: var(--ff-display); font-size: 3.5rem; font-weight: 700; color: rgba(201,168,76,0.08); line-height: 1; margin-bottom: 20px; transition: var(--transition); }
+  .practice-card:hover .practice-num { color: rgba(201,168,76,0.18); }
+  .practice-icon { font-size: 1.6rem; margin-bottom: 16px; }
+  .practice-name { font-family: var(--ff-display); font-size: 1.15rem; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+  .practice-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+  .practice-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 20px; text-decoration: none; transition: gap 0.2s; }
+  .practice-link:hover { gap: 10px; }
+
+  /* ── ATTORNEYS ── */
+  #attorneys { background: var(--navy-mid); }
+  .attorneys-header { text-align: center; margin-bottom: 64px; }
+  .attorneys-header .section-body { margin: 0 auto; }
+  .attorneys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .attorney-card { background: var(--navy); border: 1px solid var(--border); overflow: hidden; transition: var(--transition); }
+  .attorney-card:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .attorney-photo { height: 280px; background: var(--navy-light); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .attorney-avatar { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-size: 2.5rem; font-weight: 600; color: var(--gold); background: var(--navy-mid); }
+  .attorney-badge { position: absolute; top: 16px; right: 16px; background: var(--gold); color: var(--navy); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; }
+  .attorney-body { padding: 28px; }
+  .attorney-name { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .attorney-title { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .attorney-bio { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .attorney-spec { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spec-tag { font-size: 0.72rem; padding: 4px 10px; border: 1px solid var(--border); color: var(--text-muted); letter-spacing: 0.05em; }
+
+  /* ── CASE RESULTS ── */
+  #results { background: linear-gradient(180deg, var(--navy) 0%, #070F1C 100%); overflow: hidden; position: relative; }
+  #results::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 60px; }
+  .result-card { background: var(--navy-mid); padding: 44px 32px; text-align: center; position: relative; overflow: hidden; border-bottom: 3px solid transparent; transition: border-color 0.3s; }
+  .result-card:hover { border-bottom-color: var(--gold); }
+  .result-amount { font-family: var(--ff-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .result-type { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+  .result-desc { font-size: 0.82rem; color: var(--text-muted); }
+  .results-disclaimer { text-align: center; margin-top: 40px; font-size: 0.75rem; color: var(--text-muted); font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--navy-mid); }
+  .testimonials-header { text-align: center; margin-bottom: 64px; }
+  .testimonials-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testimonial { background: var(--navy); border: 1px solid var(--border); padding: 36px; position: relative; transition: var(--transition); }
+  .testimonial:hover { border-color: var(--gold); }
+  .quote-mark { font-family: var(--ff-display); font-size: 5rem; color: var(--gold); opacity: 0.2; line-height: 0.5; margin-bottom: 20px; display: block; }
+  .testimonial-text { font-family: var(--ff-italic); font-size: 1.05rem; font-style: italic; font-weight: 300; color: var(--cream); line-height: 1.75; margin-bottom: 24px; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--navy-light); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-weight: 600; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+  .author-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+  .author-detail { font-size: 0.75rem; color: var(--text-muted); }
+  .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; }
+
+  /* ── CONSULTATION FORM ── */
+  #consultation { background: var(--navy); }
+  .consult-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; }
+  .consult-left { position: sticky; top: 120px; }
+  .consult-feature { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+  .feature-icon { width: 40px; height: 40px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; font-size: 1rem; }
+  .feature-text strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .feature-text span { font-size: 0.82rem; color: var(--text-muted); }
+  .consult-form { background: var(--navy-mid); border: 1px solid var(--border); padding: 48px; }
+  .form-title { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 32px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-body); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--navy); border: 1px solid rgba(201,168,76,0.2); color: var(--white); padding: 13px 16px; font-family: var(--ff-body); font-size: 0.9rem; outline: none; transition: border-color 0.2s; border-radius: 0; appearance: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-group select option { background: var(--navy-mid); }
+  .form-submit { width: 100%; padding: 16px; font-size: 0.875rem; justify-content: center; }
+  .form-privacy { text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 14px; }
+  .form-success { display: none; text-align: center; padding: 32px; }
+  .form-success .check { font-size: 3rem; margin-bottom: 16px; }
+  .form-success h3 { font-family: var(--ff-display); color: var(--white); margin-bottom: 8px; }
+  .form-success p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--navy-mid); }
+  .faq-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .faq-left { position: sticky; top: 120px; }
+  .faq-list { margin-top: 0; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { width: 100%; background: none; border: none; color: var(--white); font-family: var(--ff-body); font-size: 0.95rem; font-weight: 500; padding: 22px 0; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: color 0.2s; }
+  .faq-q:hover { color: var(--gold); }
+  .faq-q.active { color: var(--gold); }
+  .faq-chevron { width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition); color: var(--gold); font-size: 0.7rem; }
+  .faq-q.active .faq-chevron { background: var(--gold); color: var(--navy); transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .faq-a p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; padding-bottom: 22px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info-item { display: flex; gap: 20px; margin-bottom: 36px; }
+  .ci-icon { width: 48px; height: 48px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; flex-shrink: 0; }
+  .ci-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .ci-value { font-size: 0.95rem; color: var(--white); line-height: 1.6; }
+  .ci-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+  .map-placeholder { background: var(--navy-mid); border: 1px solid var(--border); height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); margin-top: 32px; font-size: 0.85rem; }
+  .map-placeholder .map-icon { font-size: 2.5rem; color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { background: #050D1A; border-top: 1px solid var(--border); padding: 60px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand { }
+  .footer-logo { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 16px; display: block; }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-family: var(--ff-italic); font-style: italic; font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+  .footer-bar { display: flex; align-items: center; gap: 16px; }
+  .f-bar { width: 32px; height: 2px; background: var(--gold); }
+  .footer-heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .practice-grid { grid-template-columns: repeat(2, 1fr); }
+    .attorneys-grid { grid-template-columns: repeat(2, 1fr); }
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-track { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .consult-wrap { grid-template-columns: 1fr; }
+    .consult-left { position: static; }
+    .faq-layout { grid-template-columns: 1fr; gap: 40px; }
+    .faq-left { position: static; }
+    .practice-header { grid-template-columns: 1fr; gap: 24px; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .section { padding: 72px 0; }
+    .nav-links, .btn.nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .attorneys-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-track { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    .hero-scales { display: none; }
+    .trust-inner { justify-content: center; }
+    .trust-sep { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .consult-form { padding: 32px 24px; }
+  }
+  @media (max-width: 480px) {
+    .results-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">Hamilton <span>&</span> Associates</a>
+    <ul class="nav-links">
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#attorneys">Attorneys</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#consultation" class="btn btn-gold nav-cta btn">Free Consultation</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#practice" class="mobile-link">Practice Areas</a>
+  <a href="#attorneys" class="mobile-link">Our Attorneys</a>
+  <a href="#results" class="mobile-link">Case Results</a>
+  <a href="#testimonials" class="mobile-link">Testimonials</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#consultation" class="mobile-link">Free Consultation</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-scales" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <line x1="400" y1="80" x2="400" y2="480" stroke="#C9A84C" stroke-width="6"/>
+    <line x1="150" y1="180" x2="650" y2="180" stroke="#C9A84C" stroke-width="6"/>
+    <circle cx="400" cy="80" r="20" stroke="#C9A84C" stroke-width="4"/>
+    <line x1="150" y1="180" x2="150" y2="340" stroke="#C9A84C" stroke-width="4"/>
+    <ellipse cx="150" cy="360" rx="100" ry="28" stroke="#C9A84C" stroke-width="4"/>
+    <line x1="650" y1="180" x2="650" y2="300" stroke="#C9A84C" stroke-width="4"/>
+    <ellipse cx="650" cy="320" rx="100" ry="28" stroke="#C9A84C" stroke-width="4"/>
+    <line x1="320" y1="480" x2="480" y2="480" stroke="#C9A84C" stroke-width="6"/>
+  </svg>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span>Established 1987 · New York, NY</span></div>
+      <h1 class="hero-title">
+        Justice Pursued<br>With Precision.
+        <em>Results That Define Legacies.</em>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-sub">Hamilton &amp; Associates brings four decades of trial-tested excellence to the most consequential legal battles — from boardroom disputes to courtroom verdicts.</p>
+      <div class="hero-actions">
+        <a href="#consultation" class="btn btn-gold">Free Consultation →</a>
+        <a href="#results" class="btn btn-outline">View Case Results</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>$2.4B+</strong>
+          <span>Recovered for Clients</span>
+        </div>
+        <div class="hero-stat">
+          <strong>97%</strong>
+          <span>Case Success Rate</span>
+        </div>
+        <div class="hero-stat">
+          <strong>38 Yrs</strong>
+          <span>Combined Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">★</div>
+      <div class="trust-text">
+        <strong>AV Preeminent® Rated</strong>
+        <span>Martindale-Hubbell</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">⚖</div>
+      <div class="trust-text">
+        <strong>Super Lawyers® Listed</strong>
+        <span>2015 – 2024</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🏛</div>
+      <div class="trust-text">
+        <strong>Best Law Firms 2024</strong>
+        <span>U.S. News & World Report</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-text">
+        <strong>Attorney-Client Privilege</strong>
+        <span>Strictly Upheld</span>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">📋</div>
+      <div class="trust-text">
+        <strong>No Fee Unless We Win</strong>
+        <span>Personal Injury Cases</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE AREAS -->
+<section class="section" id="practice">
+  <div class="container">
+    <div class="practice-header">
+      <div>
+        <span class="section-label">Our Expertise</span>
+        <h2 class="section-title">Practice <em>Areas</em></h2>
+      </div>
+      <p class="section-body" style="max-width:420px;">Every case we accept receives the full weight of our resources and the sharpest legal minds in the country. We do not take cases we cannot win.</p>
+    </div>
+    <div class="practice-grid reveal">
+      <div class="practice-card">
+        <div class="practice-num">01</div>
+        <div class="practice-icon">⚖️</div>
+        <div class="practice-name">Civil Litigation</div>
+        <p class="practice-desc">Complex commercial disputes, breach of contract, partnership dissolutions, and high-stakes civil claims litigated to resolution in state and federal courts.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">02</div>
+        <div class="practice-icon">🏢</div>
+        <div class="practice-name">Corporate Law</div>
+        <p class="practice-desc">M&amp;A transactions, corporate governance, shareholder agreements, securities law, and regulatory compliance for Fortune 500 companies and emerging businesses.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">03</div>
+        <div class="practice-icon">🛡️</div>
+        <div class="practice-name">Criminal Defense</div>
+        <p class="practice-desc">Vigorous defense against federal and state criminal charges — white-collar crime, fraud, DUI, assault, and more. Every client deserves a zealous advocate.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">04</div>
+        <div class="practice-icon">🏠</div>
+        <div class="practice-name">Real Estate Law</div>
+        <p class="practice-desc">Commercial acquisitions, development projects, zoning disputes, landlord-tenant matters, and sophisticated real estate finance transactions.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">05</div>
+        <div class="practice-icon">👨‍👩‍👧</div>
+        <div class="practice-name">Family Law</div>
+        <p class="practice-desc">High-net-worth divorces, custody negotiations, prenuptial agreements, and estate planning designed to protect what matters most to you and your family.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+      <div class="practice-card">
+        <div class="practice-num">06</div>
+        <div class="practice-icon">🤝</div>
+        <div class="practice-name">Personal Injury</div>
+        <p class="practice-desc">Maximum compensation for victims of negligence — automobile accidents, medical malpractice, product liability, and wrongful death. We only collect if you win.</p>
+        <a href="#consultation" class="practice-link">Consult →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTORNEYS -->
+<section class="section" id="attorneys">
+  <div class="container">
+    <div class="attorneys-header reveal">
+      <span class="section-label">The Counsel</span>
+      <h2 class="section-title">Meet Our <em>Attorneys</em></h2>
+      <p class="section-body">A team forged in the nation's most demanding courtrooms and boardrooms — each lawyer chosen not just for intellect, but for character.</p>
+    </div>
+    <div class="attorneys-grid reveal">
+      <div class="attorney-card">
+        <div class="attorney-photo">
+          <div class="attorney-avatar">JH</div>
+          <div class="attorney-badge">Managing Partner</div>
+        </div>
+        <div class="attorney-body">
+          <div class="attorney-name">James R. Hamilton, Esq.</div>
+          <div class="attorney-title">Founder &amp; Managing Partner</div>
+          <p class="attorney-bio">Harvard Law '87. Former federal prosecutor who built Hamilton &amp; Associates from a solo practice into one of New York's most respected litigation firms. Known for methodical preparation and a record 47-win trial streak.</p>
+          <div class="attorney-spec">
+            <span class="spec-tag">Civil Litigation</span>
+            <span class="spec-tag">Criminal Defense</span>
+            <span class="spec-tag">Federal Courts</span>
+          </div>
+        </div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo">
+          <div class="attorney-avatar">SM</div>
+          <div class="attorney-badge">Senior Partner</div>
+        </div>
+        <div class="attorney-body">
+          <div class="attorney-name">Sarah A. Montgomery, Esq.</div>
+          <div class="attorney-title">Senior Partner — Corporate</div>
+          <p class="attorney-bio">Yale Law '95. Named to the National Law Journal's "Top 40 Under 40" twice. Sarah has structured over $18 billion in M&amp;A transactions and serves on the boards of three Fortune 500 companies as independent counsel.</p>
+          <div class="attorney-spec">
+            <span class="spec-tag">Corporate Law</span>
+            <span class="spec-tag">M&amp;A</span>
+            <span class="spec-tag">Securities</span>
+          </div>
+        </div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo">
+          <div class="attorney-avatar">DR</div>
+          <div class="attorney-badge">Partner</div>
+        </div>
+        <div class="attorney-body">
+          <div class="attorney-name">David K. Reyes, Esq.</div>
+          <div class="attorney-title">Partner — Litigation</div>
+          <p class="attorney-bio">Columbia Law '02. A first-chair trial attorney who has successfully argued before the U.S. Supreme Court. David's personal injury verdicts average 3.8× the initial defendant offers, and he has never lost a wrongful-death case.</p>
+          <div class="attorney-spec">
+            <span class="spec-tag">Personal Injury</span>
+            <span class="spec-tag">Wrongful Death</span>
+            <span class="spec-tag">Appeals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE RESULTS -->
+<section class="section" id="results">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="section-label">Proven Track Record</span>
+      <h2 class="section-title" style="text-align:center">Notable <em>Case Results</em></h2>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <div class="result-amount">$142M</div>
+        <div class="result-type">Corporate Fraud</div>
+        <p class="result-desc">Securities fraud class action settlement secured for 4,200 investor plaintiffs against a mid-cap pharmaceutical company.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$38.5M</div>
+        <div class="result-type">Personal Injury</div>
+        <p class="result-desc">Wrongful death verdict in a product liability case involving a defective industrial component that claimed two lives.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">Acquitted</div>
+        <div class="result-type">Federal Criminal</div>
+        <p class="result-desc">Full acquittal on all 14 federal wire fraud counts for a prominent hedge fund executive after a 9-week trial.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$22M</div>
+        <div class="result-type">Real Estate</div>
+        <p class="result-desc">Recovered $22 million in damages for a developer after exposing fraudulent misrepresentation in a commercial property sale.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$19M</div>
+        <div class="result-type">Medical Malpractice</div>
+        <p class="result-desc">Record county verdict for a patient suffering permanent neurological damage due to surgical negligence at a private hospital.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">Dismissed</div>
+        <div class="result-type">Criminal Defense</div>
+        <p class="result-desc">All charges dismissed pre-trial for a corporate executive in a high-profile white-collar investigation spanning three states.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$67M</div>
+        <div class="result-type">Business Dispute</div>
+        <p class="result-desc">Favorable arbitration award in a complex partnership dissolution involving intellectual property and licensing revenues.</p>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$8.2M</div>
+        <div class="result-type">Employment Law</div>
+        <p class="result-desc">Settlement secured for a senior executive in a wrongful termination and retaliation case against a multinational bank.</p>
+      </div>
+    </div>
+    <p class="results-disclaimer reveal">Past results do not guarantee future outcomes. Every case is unique and must be evaluated on its own facts and applicable law.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="section-label">Client Stories</span>
+      <h2 class="section-title">What Our <em>Clients Say</em></h2>
+      <p class="section-body">Real accounts from those who trusted us with their most critical legal challenges.</p>
+    </div>
+    <div class="testimonials-track reveal">
+      <div class="testimonial">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">James Hamilton is the finest litigator I have ever encountered. When three other firms told me my case was unwinnable, he took it on and secured a verdict that changed my family's life entirely. His strategic brilliance in the courtroom is unlike anything I had witnessed before.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Michael R.</div>
+            <div class="author-detail">Personal Injury Client · Verdict: $19M</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">Sarah Montgomery navigated the most complex acquisition I have been involved in — across four jurisdictions, three currencies, and a hostile board — and made it look effortless. The deal closed ahead of schedule and below estimated legal costs. Simply exceptional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">TL</div>
+          <div>
+            <div class="author-name">Thomas L., CEO</div>
+            <div class="author-detail">Corporate Client · $340M Transaction</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">When I was indicted on federal charges I knew nothing about, the fear was indescribable. David Reyes was calm, thorough, and utterly fearless. He dismantled the government's case piece by piece and walked me out of that courtroom a free man. I owe him everything.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">A. Kessler</div>
+            <div class="author-detail">Criminal Defense Client · All Charges Dropped</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION FORM -->
+<section class="section" id="consultation">
+  <div class="container">
+    <div class="consult-wrap">
+      <div class="consult-left reveal">
+        <span class="section-label">No Cost, No Obligation</span>
+        <h2 class="section-title">Request a Free <em>Consultation</em></h2>
+        <p class="section-body" style="margin-bottom:40px;">Our intake team responds within two business hours. All consultations are strictly confidential and protected by attorney-client privilege from the first contact.</p>
+        <div class="consult-feature">
+          <div class="feature-icon">⏱</div>
+          <div class="feature-text">
+            <strong>Same-Day Response</strong>
+            <span>Urgent matters receive a callback within 60 minutes during business hours.</span>
+          </div>
+        </div>
+        <div class="consult-feature">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-text">
+            <strong>Completely Confidential</strong>
+            <span>Attorney-client privilege attaches immediately. Your information never leaves our firm.</span>
+          </div>
+        </div>
+        <div class="consult-feature">
+          <div class="feature-icon">💼</div>
+          <div class="feature-text">
+            <strong>Senior Attorney Review</strong>
+            <span>Every inquiry is reviewed by a partner, not a paralegal or associate.</span>
+          </div>
+        </div>
+        <div class="consult-feature">
+          <div class="feature-icon">💲</div>
+          <div class="feature-text">
+            <strong>Contingency Available</strong>
+            <span>For qualifying personal injury cases, you pay nothing unless we win.</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="consult-form">
+          <div id="formContent">
+            <h3 class="form-title">Tell Us About Your Case</h3>
+            <p class="form-sub">Fill out this form and one of our senior attorneys will contact you directly.</p>
+            <div class="form-row">
+              <div class="form-group"><label>First Name *</label><input type="text" placeholder="James" required></div>
+              <div class="form-group"><label>Last Name *</label><input type="text" placeholder="Smith" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Phone *</label><input type="tel" placeholder="(212) 555-0100" required></div>
+              <div class="form-group"><label>Email *</label><input type="email" placeholder="james@company.com" required></div>
+            </div>
+            <div class="form-group">
+              <label>Practice Area</label>
+              <select>
+                <option value="">Select a practice area…</option>
+                <option>Civil Litigation</option>
+                <option>Corporate Law</option>
+                <option>Criminal Defense</option>
+                <option>Real Estate Law</option>
+                <option>Family Law</option>
+                <option>Personal Injury</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Brief Case Description *</label>
+              <textarea placeholder="Please describe your legal situation in as much detail as you are comfortable sharing…"></textarea>
+            </div>
+            <div class="form-group">
+              <label>How Did You Hear About Us?</label>
+              <select>
+                <option value="">Select…</option>
+                <option>Referral from Attorney</option>
+                <option>Client Referral</option>
+                <option>Google Search</option>
+                <option>Legal Directory</option>
+                <option>Social Media</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <button class="btn btn-gold form-submit" onclick="handleFormSubmit()">Request Free Consultation →</button>
+            <p class="form-privacy">🔒 Protected by attorney-client privilege. We never share your information.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="check">✅</div>
+            <h3>Consultation Requested</h3>
+            <p style="color:var(--text-muted);margin-top:10px">Thank you. A senior attorney will contact you within two business hours. Please check your email for a confirmation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-left reveal">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently <em>Asked</em></h2>
+        <p class="section-body">Answers to the questions most clients have before their first consultation.</p>
+        <div style="margin-top:40px">
+          <a href="#consultation" class="btn btn-gold">Ask a Specific Question →</a>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How much does the initial consultation cost?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>The initial consultation is completely free of charge and without any obligation. We believe you should understand your legal options before making any financial commitment. Our free consultation typically lasts 30–60 minutes with a senior attorney who handles your specific practice area.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How do your legal fees work?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>Our fee structures vary by case type. Personal injury cases are handled on a contingency basis — we collect no fee unless we win. Corporate and transactional matters are typically billed hourly at partner or associate rates depending on the work required. We discuss fees transparently at the outset and provide written fee agreements before any work begins.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How long will my case take to resolve?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>Case timelines vary enormously based on complexity, jurisdiction, opposing counsel, and court schedules. Simple contract disputes may resolve in weeks; complex commercial litigation can take years. We provide honest timeline assessments at your consultation and keep you informed at every stage. We will never draw out a case unnecessarily — your time and peace of mind matter.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Will I work directly with a partner or be handed to associates?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>At Hamilton &amp; Associates, every client is assigned a supervising partner who remains actively involved in the case from intake to resolution. While associates may assist with research and document review, strategic decisions, client communications, and court appearances are always led by a partner. You will never feel like you're being passed around.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What if I can't afford representation?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>For personal injury, wrongful death, and certain employment matters, we operate on a pure contingency basis with no upfront costs — you pay nothing unless we win. For other matters where you may face financial hardship, we discuss payment plans, reduced retainers, and deferred billing arrangements. We never want financial barriers to prevent someone from accessing quality legal representation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How do you protect client confidentiality?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>Attorney-client privilege is sacred to our practice. From your very first contact with our firm, your communications are legally protected. We use encrypted communication channels, secure document storage, and strict internal access controls. No client information is ever shared outside the firm without explicit written consent, and our staff undergoes annual confidentiality training.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do you handle cases outside of New York?
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-a"><p>Yes. While our offices are headquartered in Manhattan, our attorneys are admitted to practice in New York, New Jersey, Connecticut, and federal courts across the country. For cases in other jurisdictions, we work with a vetted network of co-counsel and can often serve as lead strategic counsel even if local admission is required for court appearances.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px" class="reveal">
+      <span class="section-label">Reach Us</span>
+      <h2 class="section-title">Contact <em>Our Firm</em></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Office Address</div>
+            <div class="ci-value">1221 Avenue of the Americas<br>41st Floor, Suite 4100<br>New York, NY 10020</div>
+            <div class="ci-sub">Accessible from Rockefeller Center station</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-value">(212) 555-0180</div>
+            <div class="ci-sub">Mon – Fri: 8:00 AM – 7:00 PM ET · Urgent matters: 24/7</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">intake@hamiltonassociates.com</div>
+            <div class="ci-sub">Response within 2 business hours</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">Office Hours</div>
+            <div class="ci-value">Monday – Friday: 8:00 AM – 7:00 PM<br>Saturday: By appointment only</div>
+            <div class="ci-sub">Emergency legal services available 24/7</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="map-placeholder">
+          <div class="map-icon">🗺</div>
+          <strong style="color:var(--white)">Hamilton &amp; Associates</strong>
+          <span>1221 Avenue of the Americas, 41st Floor</span>
+          <span>New York, NY 10020</span>
+          <a href="#consultation" class="btn btn-outline" style="margin-top:16px;font-size:0.75rem">Get Directions →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px">
+          <div style="background:var(--navy-mid);border:1px solid var(--border);padding:20px;text-align:center">
+            <div style="font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:var(--gold)">4.9</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Google Rating</div>
+            <div style="color:var(--gold);font-size:0.8rem">★★★★★</div>
+          </div>
+          <div style="background:var(--navy-mid);border:1px solid var(--border);padding:20px;text-align:center">
+            <div style="font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:var(--gold)">340+</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Client Reviews</div>
+            <div style="font-size:0.72rem;color:var(--gold)">Verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">Hamilton <span>&</span> Associates</span>
+        <p class="footer-tagline">"The measure of who we are is what we do with what we have — and we give every client everything we have."</p>
+        <div class="footer-bar"><div class="f-bar"></div><span style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.1em">EST. 1987</span></div>
+      </div>
+      <div>
+        <div class="footer-heading">Practice Areas</div>
+        <ul class="footer-links">
+          <li><a href="#practice">Civil Litigation</a></li>
+          <li><a href="#practice">Corporate Law</a></li>
+          <li><a href="#practice">Criminal Defense</a></li>
+          <li><a href="#practice">Real Estate Law</a></li>
+          <li><a href="#practice">Family Law</a></li>
+          <li><a href="#practice">Personal Injury</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">The Firm</div>
+        <ul class="footer-links">
+          <li><a href="#attorneys">Our Attorneys</a></li>
+          <li><a href="#results">Case Results</a></li>
+          <li><a href="#testimonials">Client Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#consultation">Free Consultation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+12125550180">(212) 555-0180</a></li>
+          <li><a href="mailto:intake@hamiltonassociates.com">intake@hamiltonassociates.com</a></li>
+          <li style="color:var(--text-muted);font-size:0.875rem;padding-top:4px">1221 Avenue of the Americas<br>41st Floor, New York, NY 10020</li>
+        </ul>
+        <div style="margin-top:24px">
+          <a href="#consultation" class="btn btn-gold" style="font-size:0.75rem;padding:12px 20px">Free Consultation →</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Hamilton &amp; Associates, LLP. All rights reserved. | Attorney Advertising</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Disclaimer</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--text-muted);text-align:center;margin-top:20px;line-height:1.6">The information on this website is for general informational purposes only and is not legal advice. No attorney-client relationship is created by visiting this site. Past results do not guarantee future outcomes. Hamilton &amp; Associates, LLP is a New York Limited Liability Partnership.</p>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL BEHAVIOR
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  navToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ ACCORDION
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-a');
+    const isOpen = btn.classList.contains('active');
+    document.querySelectorAll('.faq-q.active').forEach(q => {
+      q.classList.remove('active');
+      q.parentElement.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      btn.classList.add('active');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // FORM SUBMIT
+  function handleFormSubmit() {
+    const inputs = document.querySelectorAll('#formContent input[required], #formContent textarea');
+    let valid = true;
+    inputs.forEach(input => {
+      if (!input.value.trim()) {
+        input.style.borderColor = '#E05252';
+        valid = false;
+        setTimeout(() => input.style.borderColor = '', 2000);
+      }
+    });
+    if (valid) {
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  }
+
+  // HERO STATS COUNTER ANIMATION
+  function animateCounter(el, target, suffix) {
+    const isDecimal = target % 1 !== 0;
+    const duration = 2000;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+    }, duration / steps);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target.querySelector('[data-count]'), +entry.target.querySelector('[data-count]').dataset.count, entry.target.querySelector('[data-count]').dataset.suffix || '');
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+</script>
+</body>
+</html>
